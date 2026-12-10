@@ -13,6 +13,8 @@
   immutable Docker build inputs.
 - Pin the APISIX Dashboard source to the last verified commit so upstream
   `master` changes cannot break dashboard patches on every build.
+- Apply Ubuntu package upgrades in the final stage so fixed runtime packages
+  such as `libc6` do not fail the blocking Trivy gate.
 
 ## [3.21.0-agw.4] - 2026-11-25
 

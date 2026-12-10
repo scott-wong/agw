@@ -20,6 +20,7 @@ case "$DISTRO" in
   ubuntu)
     export DEBIAN_FRONTEND=noninteractive
     apt-get update
+    apt-get upgrade -y
     apt-get install -y --no-install-recommends \
       ca-certificates findutils libbrotli1 libgcc-s1 libldap2 libncursesw6 \
       libpcre2-8-0 libpcre3 libreadline8t64 libstdc++6 libxml2 libxslt1.1 \
