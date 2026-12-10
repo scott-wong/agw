@@ -3,7 +3,7 @@
 
 - Apache APISIX `3.21.0`：Apache License 2.0。
 - APISIX Dashboard 源码：来自 `apache/apisix-dashboard` 的
-  `master`，Apache License 2.0；镜像保留源码 LICENSE/NOTICE。
+  `b651d57dd2ef1770951b12fcd5d1ca17f7bd2596`，Apache License 2.0；镜像保留源码 LICENSE/NOTICE。
 - OpenResty `1.31.8.1`、Tongsuo `8.5.0`、
   PCRE2、zlib、LuaRocks 与运行时模块：以各自源码归档内 LICENSE/NOTICE 为准。
 - 最终镜像保留 APISIX 与 OpenResty 目录内的上游许可证、NOTICE 和第三方归属文件。

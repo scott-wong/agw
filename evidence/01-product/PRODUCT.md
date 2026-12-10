@@ -11,7 +11,7 @@
 - TLS：Tongsuo `8.5.0` 动态链接，启用 TLCP/NTLS
   双证书能力，并支持同一 SNI 下普通 TLS 与 TLCP 双栈。
 - 品牌头：`apisix.server_header` 缺省 `agw`，自定义字符串生效，`false` 抑制。
-- Admin UI：从 `apache/apisix-dashboard` master 源码构建 AGW Dashboard，入口位于
+- Admin UI：从 `apache/apisix-dashboard` 固定 commit 源码构建 AGW Dashboard，入口位于
   Admin API 的 `/ui/`；实际 commit 记录在镜像标签、provenance 和发布清单中。
 
 兼容承诺仅覆盖上游 APISIX `3.21.0` 的协议与 Admin API 行为，以及本仓文档明确

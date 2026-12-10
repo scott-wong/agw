@@ -11,6 +11,8 @@
   official Docker Hub openEuler mirror so historical digests remain pullable.
 - Stop validating operating-system image SHA256s in CI; the pinned digests remain
   immutable Docker build inputs.
+- Pin the APISIX Dashboard source to the last verified commit so upstream
+  `master` changes cannot break dashboard patches on every build.
 
 ## [3.21.0-agw.4] - 2026-11-25
 

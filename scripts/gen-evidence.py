@@ -201,7 +201,7 @@ GitHub Actions artifact 中，不把大体积、易过期的运行产物提交�
 - TLS：Tongsuo `{env['TONGSHUO_VERSION']}` 动态链接，启用 TLCP/NTLS
   双证书能力，并支持同一 SNI 下普通 TLS 与 TLCP 双栈。
 - 品牌头：`apisix.server_header` 缺省 `agw`，自定义字符串生效，`false` 抑制。
-- Admin UI：从 `apache/apisix-dashboard` master 源码构建 AGW Dashboard，入口位于
+- Admin UI：从 `apache/apisix-dashboard` 固定 commit 源码构建 AGW Dashboard，入口位于
   Admin API 的 `/ui/`；实际 commit 记录在镜像标签、provenance 和发布清单中。
 
 兼容承诺仅覆盖上游 APISIX `{upstream}` 的协议与 Admin API 行为，以及本仓文档明确
@@ -219,7 +219,7 @@ SHA256、基础镜像 digest，然后解压 APISIX 到 `build/src/`。
 | 项 | 版本/tag/口径 | commit 或 SHA256 |
 |---|---|---|
 {table_row("APISIX", env["APISIX_TAG"], f"`{env['APISIX_COMMIT']}`")}
-{table_row("APISIX Dashboard", f"`{env['APISIX_DASHBOARD_REPO']}:{env['APISIX_DASHBOARD_REF']}`", "每次构建解析并记录 commit")}
+{table_row("APISIX Dashboard", f"`{env['APISIX_DASHBOARD_REPO']}:{env['APISIX_DASHBOARD_REF']}`", "固定 commit 与归档 SHA256")}
 {table_row("OpenResty", env["OPENRESTY_VERSION"], f"`{env['OPENRESTY_COMMIT']}`")}
 {table_row("Tongsuo", env["TONGSHUO_VERSION"], f"`{env['TONGSHUO_COMMIT']}`")}
 {table_row("Tongsuo/OpenSSL 内核", env["TONGSHUO_OPENSSL_VERSION"], "-")}
@@ -307,10 +307,10 @@ ubuntu-builder    -> ubuntu-final
 这是 OpenResty 的组合版本字符串，源码归档基线仍是 `{env['OPENRESTY_VERSION']}`。
 
 APISIX 源码发布包不包含已构建的 Admin UI。CI 在每次 workflow 开始时只解析一次
-`apache/apisix-dashboard` master HEAD，下载该精确 commit 的源码归档，并由
+`apache/apisix-dashboard` 的固定 commit，下载该 commit 的源码归档，并由
 `dashboard-builder` 使用 Node `{env['NODE_BASE_TAG']}`、pnpm
 `{env['DASHBOARD_PNPM_VERSION']}` 执行 lint、单测和生产构建。两个镜像变体共享同一
-commit；同版本在不同日期重新构建时可使用不同 master。
+commit；上游 master 变化不会改变同版本的 Dashboard 源码。
 
 AGW 源码补丁将页面标题和动态 `document.title` 统一为 `AGW Dashboard`，替换
 APISIX Logo/favicon 为 AGW SVG 品牌资产，移除语言菜单翻译 CTA、恢复指向本地

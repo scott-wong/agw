@@ -30,7 +30,7 @@ Docker 构建只读取已经校验过的 `distfiles/`，不会在 Dockerfile 中
 版本发现。
 
 APISIX 源码发布包不包含已构建的 Admin UI。每次 workflow 开始时解析一次
-`apache/apisix-dashboard` master HEAD，下载该精确 commit 的源码归档并记录
+`apache/apisix-dashboard` 的固定 commit，下载该 commit 的源码归档并记录
 SHA256。`dashboard-builder` 在 Node `22-alpine` 中安装 pnpm `12.16.1`，执行
 frozen install、lint、上游单测和生产构建；两个镜像变体共享同一 commit。
 

@@ -24,7 +24,7 @@ permissions:
 
 jobs:
   dashboard-source:
-    name: Resolve latest Dashboard master
+    name: Resolve pinned Dashboard source
     runs-on: ubuntu-latest
     timeout-minutes: 15
     outputs:

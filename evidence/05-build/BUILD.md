@@ -27,10 +27,10 @@ ubuntu-builder    -> ubuntu-final
 这是 OpenResty 的组合版本字符串，源码归档基线仍是 `1.31.8.1`。
 
 APISIX 源码发布包不包含已构建的 Admin UI。CI 在每次 workflow 开始时只解析一次
-`apache/apisix-dashboard` master HEAD，下载该精确 commit 的源码归档，并由
+`apache/apisix-dashboard` 的固定 commit，下载该 commit 的源码归档，并由
 `dashboard-builder` 使用 Node `22-alpine`、pnpm
 `12.16.1` 执行 lint、单测和生产构建。两个镜像变体共享同一
-commit；同版本在不同日期重新构建时可使用不同 master。
+commit；上游 master 变化不会改变同版本的 Dashboard 源码。
 
 AGW 源码补丁将页面标题和动态 `document.title` 统一为 `AGW Dashboard`，替换
 APISIX Logo/favicon 为 AGW SVG 品牌资产，移除语言菜单翻译 CTA、恢复指向本地

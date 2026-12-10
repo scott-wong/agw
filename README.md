@@ -52,7 +52,7 @@ SHA256 和基础镜像 digest：
 | 项 | 锁定值 |
 |----|--------|
 | APISIX | `3.21.0` @ `07446140f87b475330ab86f280b94eaf2aeda020` |
-| APISIX Dashboard | `apache/apisix-dashboard` master，每次构建解析并记录精确 commit 与归档 SHA256 |
+| APISIX Dashboard | `apache/apisix-dashboard`，固定 commit 与归档 SHA256 |
 | OpenResty | `1.31.8.1`，经 `apisix-nginx-module 1.20.4` 升级到 NGINX `1.31.9` 核心 |
 | Tongsuo | `8.5.0`（OpenSSL 3.5.4 内核，启用 TLCP/NTLS） |
 | API7 runtime 构建口径 | `apisix-runtime/1.4.3` @ `a582dc4dd467732119f35a05a5ee40b406897b98` |
@@ -147,7 +147,7 @@ AGW 不对标 OpenSSL 的 CVE 修复状态；发布清单记录
 `tongsuoCveParity: not-audited`，不宣称两者安全等价。
 
 最终镜像内置 AGW Dashboard，访问路径为 Admin API 的 `/ui/`。UI 在 Node 22
-builder 中从 `apache/apisix-dashboard` master 的精确 commit 源码构建，执行
+builder 中从 `apache/apisix-dashboard` 的固定 commit 源码构建，执行
 lint、上游单测和生产构建；构建 commit、归档 SHA256 与来源写入镜像标签和
 `/usr/local/share/agw/dashboard-source.json`。页面标题、静态 `<head>` 和动态
 `document.title` 均为 `AGW Dashboard`；AGW SVG Logo、SVG favicon 和

@@ -96,16 +96,16 @@ tar -xzf "$archive" --strip-components=1 -C "$WORK"
 )
 
 python3 - "$PROVENANCE_OUTPUT" "$DASHBOARD_SHA" \
-  "$DASHBOARD_SOURCE_SHA256" <<'PY'
+  "$DASHBOARD_SOURCE_SHA256" "$APISIX_DASHBOARD_REF" <<'PY'
 import json
 import sys
 
-output, commit, archive_sha = sys.argv[1:]
+output, commit, archive_sha, ref = sys.argv[1:]
 with open(output, "w", encoding="utf-8") as handle:
     json.dump(
         {
             "repository": "https://github.com/apache/apisix-dashboard",
-            "ref": "master",
+            "ref": ref,
             "commit": commit,
             "sourceArchiveSha256": archive_sha,
         },

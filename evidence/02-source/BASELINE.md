@@ -9,7 +9,7 @@ SHA256、基础镜像 digest，然后解压 APISIX 到 `build/src/`。
 | 项 | 版本/tag/口径 | commit 或 SHA256 |
 |---|---|---|
 | APISIX | 3.21.0 | `07446140f87b475330ab86f280b94eaf2aeda020` |
-| APISIX Dashboard | `apache/apisix-dashboard:master` | 每次构建解析并记录 commit |
+| APISIX Dashboard | `apache/apisix-dashboard:b651d57dd2ef1770951b12fcd5d1ca17f7bd2596` | 固定 commit 与归档 SHA256 |
 | OpenResty | 1.31.8.1 | `265baf62de60397452f306d61b168ab2c1809d41` |
 | Tongsuo | 8.5.0 | `80cfbe3eb194a4d30da90742273c305ad4d096be` |
 | Tongsuo/OpenSSL 内核 | 3.5.4 | - |

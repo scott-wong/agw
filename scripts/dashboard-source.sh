@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Resolve and stage the moving apache/apisix-dashboard master revision.
+# Resolve and stage the pinned apache/apisix-dashboard revision.
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
@@ -26,10 +26,14 @@ validate_sha() {
   }
 }
 
-resolve_master() {
+resolve_ref() {
   local sha
-  sha="$(git ls-remote "https://github.com/${APISIX_DASHBOARD_REPO}.git" \
-    "refs/heads/${APISIX_DASHBOARD_REF}" | awk 'NR == 1 {print $1}')"
+  if [[ "$APISIX_DASHBOARD_REF" =~ ^[0-9a-f]{40}$ ]]; then
+    sha="$APISIX_DASHBOARD_REF"
+  else
+    sha="$(git ls-remote "https://github.com/${APISIX_DASHBOARD_REPO}.git" \
+      "refs/heads/${APISIX_DASHBOARD_REF}" | awk 'NR == 1 {print $1}')"
+  fi
   validate_sha "$sha"
   printf '%s\n' "$sha"
 }
@@ -99,10 +103,10 @@ PY
 
 case "$COMMAND" in
   resolve)
-    resolve_master
+    resolve_ref
     ;;
   fetch)
-    SHA="${2:-$(resolve_master)}"
+    SHA="${2:-$(resolve_ref)}"
     fetch_source "$SHA"
     ;;
   sha256)

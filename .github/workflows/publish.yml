@@ -50,7 +50,7 @@ jobs:
             agw-source-pins-${{ runner.os }}-
       - run: make fetch
       - run: make verify
-      - name: Resolve latest Dashboard master
+      - name: Resolve pinned Dashboard source
         id: dashboard
         run: |
           set -euo pipefail
