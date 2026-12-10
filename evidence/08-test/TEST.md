@@ -4,7 +4,8 @@
 ## 静态与基线
 
 - 校验 APISIX、OpenResty、Tongsuo、PCRE2、7 个运行时模块的 tag/commit 与归档哈希。
-- 校验 openEuler、Ubuntu、Node UI builder、etcd 测试镜像的 index digest。
+- 校验 etcd 测试镜像的 index digest；openEuler、Ubuntu、Node UI builder 按
+  immutable digest 构建，不在 CI 中远程复核 SHA256 或 tag。
 - 验证跟踪补丁可应用、Lua 语法、workflow YAML、shell 语法与去字符门禁。
 - 以 `--check` 验证本目录生成文件与 `VERSION`/基线/补丁/模块事实一致。
 

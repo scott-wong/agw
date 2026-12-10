@@ -22,7 +22,8 @@ ubuntu-final        干净 Ubuntu 基础镜像 + 对应运行时 + Dashboard
 1. 用 `git ls-remote` 校验 APISIX、OpenResty、Tongsuo、build-tools、PCRE2 和
    7 个运行时模块的 tag commit。
 2. 下载锁定归档到 `distfiles/`，逐个校验 SHA256。
-3. 校验 openEuler、Ubuntu、Node UI builder 与测试 etcd 镜像的 index digest。
+3. 校验测试 etcd 镜像的 index digest；操作系统基础镜像仍按 digest 构建，但不再
+   在 CI 中远程复核 SHA256 或 tag。
 4. 把 APISIX 源码解压到 `build/src/`，供静态检查与自研比例统计使用。
 
 Docker 构建只读取已经校验过的 `distfiles/`，不会在 Dockerfile 中执行未校验的

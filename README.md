@@ -59,7 +59,7 @@ SHA256 和基础镜像 digest：
 | PCRE2 | `10.49`，源码构建并安装在 OpenResty 前缀内 |
 | zlib | `1.3.2`，源码构建并安装在 OpenResty 前缀内 |
 | wasmtime C API | `v0.38.1`，固定归档 SHA256 |
-| openEuler 基础镜像 | `quay.io/openeuler/openeuler:24.03-lts-sp4`，按 index digest 固定 |
+| openEuler 基础镜像 | `openeuler/openeuler:24.03-lts-sp4`，按 index digest 固定 |
 | Ubuntu 基础镜像 | `ubuntu:24.04`，按 index digest 固定 |
 
 升级到 NGINX `1.31.9` 核心后，`openresty -v` 会显示

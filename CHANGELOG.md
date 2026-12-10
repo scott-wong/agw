@@ -6,6 +6,12 @@
 
 ## [Unreleased]
 
+### Fixed
+- Refresh the expiring openEuler, Ubuntu, and Node base image pins and use the
+  official Docker Hub openEuler mirror so historical digests remain pullable.
+- Stop validating operating-system image SHA256s in CI; the pinned digests remain
+  immutable Docker build inputs.
+
 ## [3.21.0-agw.4] - 2026-11-25
 
 ### Added

@@ -94,18 +94,6 @@ check_quay_index() {
   echo "[baseline] quay.io/${repo}:${tag} @ ${want} OK"
 }
 
-check_dockerhub_index() {
-  local repo="$1" tag="$2" want="$3" token got
-  token="$(curl -fsSL --retry 3 --retry-delay 2 --connect-timeout 15 --max-time 30 \
-    "https://auth.docker.io/token?service=registry.docker.io&scope=repository:${repo}:pull" \
-    | sed -E 's/.*"token":"([^"]+)".*/\1/')" || fail "取得 Docker Hub token 失败"
-  [ -n "$token" ] || fail "Docker Hub 返回空 token"
-  got="$(manifest_digest "https://registry-1.docker.io/v2/${repo}/manifests/${tag}" "$token")" \
-    || fail "读取 docker.io/${repo}:${tag} 失败"
-  [ "$got" = "$want" ] || fail "docker.io/${repo}:${tag} digest: 期望 ${want}，实际 ${got}"
-  echo "[baseline] docker.io/${repo}:${tag} @ ${want} OK"
-}
-
 check_tag_commit apache/apisix "$APISIX_TAG" "$APISIX_COMMIT"
 check_tag_commit api7/apisix-build-tools "$BUILD_TOOLS_TAG" "$BUILD_TOOLS_COMMIT"
 check_tag_commit openresty/openresty "$OPENRESTY_TAG" "$OPENRESTY_COMMIT"
@@ -146,9 +134,6 @@ verify_github_archive "$NGX_HTTP_FFI_CLIENT_REPO" "$NGX_HTTP_FFI_CLIENT_TAG" \
 verify_github_archive "$LUA_RESTY_LIMIT_TRAFFIC_REPO" "$LUA_RESTY_LIMIT_TRAFFIC_TAG" \
   "$LUA_RESTY_LIMIT_TRAFFIC_SHA256" "$DISTFILES/lua-resty-limit-traffic-${LUA_RESTY_LIMIT_TRAFFIC_TAG}.tar.gz"
 
-check_quay_index "$OPENEULER_BASE_IMAGE" "$OPENEULER_BASE_TAG" "$OPENEULER_BASE_INDEX_DIGEST"
-check_dockerhub_index library/ubuntu "$UBUNTU_BASE_TAG" "$UBUNTU_BASE_INDEX_DIGEST"
-check_dockerhub_index library/node "$NODE_BASE_TAG" "$NODE_BASE_INDEX_DIGEST"
 check_quay_index coreos/etcd v3.5.21 "$ETCD_TEST_IMAGE_DIGEST"
 
 rm -rf "$ROOT/build/apisix-${APISIX_TAG}" "$ROOT/build/src"
@@ -156,4 +141,4 @@ mkdir -p "$ROOT/build"
 tar -xzf "$DISTFILES/apisix-${APISIX_TAG}.tar.gz" -C "$ROOT/build"
 mv "$ROOT/build/apisix-${APISIX_TAG}" "$ROOT/build/src"
 
-echo "[baseline] all pins verified; APISIX snapshot: build/src"
+echo "[baseline] source and test-image pins verified; APISIX snapshot: build/src"

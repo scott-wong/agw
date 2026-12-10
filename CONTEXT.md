@@ -23,7 +23,7 @@ _Avoid_: 版本表, 依赖锁, lockfile
 _Avoid_: 平台, flavor, distro image
 
 **基础镜像**:
-最终镜像的 `FROM`：`quay.io/openeuler/openeuler:24.03-lts-sp4` 或
+最终镜像的 `FROM`：`openeuler/openeuler:24.03-lts-sp4` 或
 `ubuntu:24.04`，两者都按 index digest 固定。最终镜像继承基础镜像默认用户；当前为
 root。
 _Avoid_: 运行时镜像, base layer

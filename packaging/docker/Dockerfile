@@ -1,15 +1,15 @@
 # syntax=docker/dockerfile:1.7
 #
 # Two final images, built independently inside their target distributions:
-#   openeuler-final -> quay.io/openeuler/openeuler:24.03-lts-sp4
+#   openeuler-final -> openeuler/openeuler:24.03-lts-sp4
 #   ubuntu-final    -> ubuntu:24.04
 #
 # No runtime tree is copied between distributions. The final stages inherit
 # the base image's default user (root) and do not add a USER directive.
 
-ARG OPENEULER_BASE=quay.io/openeuler/openeuler:24.03-lts-sp4@sha256:cacf1c031180b3a93af04ed775d13f22d88e07339bdeaab5ec01015e7d279a47
-ARG UBUNTU_BASE=ubuntu:24.04@sha256:562111b88caa79c71391c0c4d3c2114a7d5c35915c20561fd893cb1e07929e6b
-ARG NODE_BASE=node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a
+ARG OPENEULER_BASE=openeuler/openeuler:24.03-lts-sp4@sha256:bad05fac907838b8c7f15e08fd253b9df06b8956f91893f6ddde001832477e16
+ARG UBUNTU_BASE=ubuntu:24.04@sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391
+ARG NODE_BASE=node:22-alpine@sha256:4e5e4d771c83a7427bf92fa7706b43a3bb0e0374ff2583319a4af2e46e05e694
 
 # ---------------------------------------------------------------------------
 # Documentation builder
@@ -127,8 +127,8 @@ LABEL org.opencontainers.image.title="AGW" \
       org.opencontainers.image.version="${AGW_VERSION}" \
       org.opencontainers.image.licenses="Apache-2.0" \
       org.opencontainers.image.source="https://github.com/scott-wong/agw" \
-      org.opencontainers.image.base.name="quay.io/openeuler/openeuler:24.03-lts-sp4" \
-      org.opencontainers.image.base.digest="sha256:cacf1c031180b3a93af04ed775d13f22d88e07339bdeaab5ec01015e7d279a47" \
+      org.opencontainers.image.base.name="openeuler/openeuler:24.03-lts-sp4" \
+      org.opencontainers.image.base.digest="sha256:bad05fac907838b8c7f15e08fd253b9df06b8956f91893f6ddde001832477e16" \
       org.opencontainers.image.vendor="AGW" \
       io.agw.variant="openeuler" \
       io.agw.dashboard.source.commit="${DASHBOARD_SHA}" \
@@ -178,7 +178,7 @@ LABEL org.opencontainers.image.title="AGW" \
       org.opencontainers.image.licenses="Apache-2.0" \
       org.opencontainers.image.source="https://github.com/scott-wong/agw" \
       org.opencontainers.image.base.name="ubuntu:24.04" \
-      org.opencontainers.image.base.digest="sha256:562111b88caa79c71391c0c4d3c2114a7d5c35915c20561fd893cb1e07929e6b" \
+      org.opencontainers.image.base.digest="sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391" \
       org.opencontainers.image.vendor="AGW" \
       io.agw.variant="ubuntu" \
       io.agw.dashboard.source.commit="${DASHBOARD_SHA}" \
